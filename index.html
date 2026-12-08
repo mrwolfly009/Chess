@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sticker Chess - 2 Player & Online Multiplayer</title>
+  <link rel="stylesheet" href="public/styles/mobile.css">
+  <link rel="stylesheet" href="public/styles/pc.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+    import Board from './src/core/board.js';
+    import GameState from './src/core/game-state.js';
+    import Renderer from './src/ui/board-renderer.js';
+    import PieceDrag from './src/ui/piece-drag.js';
+    import HomeView from './src/views/home-view.js';
+    import GameView from './src/views/game-view.js';
+    import BotView from './src/views/bot-view.js';
+    import MultiplayerView from './src/views/multiplayer-view.js';
+    import RulesView from './src/views/rules-view.js';
+
+    const gameState = new GameState();
+    const renderer = new Renderer('board');
+    const dragHandler = new PieceDrag('board', gameState, renderer);
+
+    // Initialize home view with mode selection
+    new HomeView('#app', gameState, renderer, dragHandler);
+  </script>
+</body>
+</html>
